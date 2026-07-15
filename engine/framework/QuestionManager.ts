@@ -1,0 +1,96 @@
+export interface Question {
+  id: number;
+  topic: string;
+  difficulty: number;       // 1 = beginner, 2 = intermediate, 3 = advanced
+  language: string;
+  question: string;
+  correct: string;
+  answers: string[];        // includes `correct`, shuffled by the caller if needed
+}
+
+export interface QuestionQuery {
+  subject: string;          // 'grammar' | 'vocabulary' | 'phonics' | 'math' | ...
+  topic?: string;           // e.g. 'Past Simple' — omit for any topic in the subject
+  difficulty?: number;
+  count: number;
+  language?: string;        // defaults to 'en'
+  excludeIds?: number[];    // avoid repeats across rounds
+}
+
+type QuestionBank = Question[];
+
+/**
+ * Maps subject -> a loader that dynamically imports that subject's data
+ * file. Add one line here per new subject. The import itself does the
+ * work of calling QuestionManager.register() (see data/grammar.ts).
+ */
+const loaders: Record<string, () => Promise<unknown>> = {
+  grammar: () => import('./data/grammar'),
+  // vocabulary: () => import('./data/vocabulary'),
+  // phonics: () => import('./data/phonics'),
+  // math: () => import('./data/math'),
+};
+
+/**
+ * The single owner of question data. Games never import a data file
+ * directly — they await this manager for questions and get back an
+ * array, the same way a game awaits an asset load instead of reading
+ * a file itself.
+ */
+export class QuestionManager {
+  private static banks: Record<string, QuestionBank> = {};
+  private static loading: Record<string, Promise<void>> = {};
+
+  /** Called by a subject's data file once its questions are ready. */
+  static register(subject: string, questions: QuestionBank) {
+    this.banks[subject] = questions;
+  }
+
+  /** Ensures a subject's bank is loaded, loading it at most once. */
+  private static async ensureLoaded(subject: string): Promise<void> {
+    if (this.banks[subject]) return;
+
+    if (!this.loading[subject]) {
+      const loader = loaders[subject];
+      if (!loader) throw new Error(`No loader registered for subject "${subject}"`);
+      this.loading[subject] = loader().then(() => {
+        if (!this.banks[subject]) {
+          throw new Error(`data/${subject} did not call QuestionManager.register("${subject}", ...)`);
+        }
+      });
+    }
+
+    await this.loading[subject];
+  }
+
+  static async get(query: QuestionQuery): Promise<Question[]> {
+    await this.ensureLoaded(query.subject);
+
+    const pool = this.banks[query.subject] ?? [];
+    const language = query.language ?? 'en';
+    const exclude = new Set(query.excludeIds ?? []);
+
+    const filtered = pool.filter((q) =>
+      q.language === language &&
+      (!query.topic || q.topic === query.topic) &&
+      (query.difficulty === undefined || q.difficulty === query.difficulty) &&
+      !exclude.has(q.id)
+    );
+
+    return this.shuffle(filtered).slice(0, query.count);
+  }
+
+  /** Optional: warm a subject's bank ahead of time (e.g. during a loading scene). */
+  static preload(subject: string): Promise<void> {
+    return this.ensureLoaded(subject);
+  }
+
+  private static shuffle<T>(arr: T[]): T[] {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+}

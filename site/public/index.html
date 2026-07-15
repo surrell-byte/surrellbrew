@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surrellbrew — an arcade built one cartridge at a time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="wordmark" id="logo-btn" aria-label="Go home">
+      <span class="wordmark-dot"></span> SURRELLBREW
+    </button>
+    <button class="btn-back" id="back-btn">← back to shelf</button>
+  </div>
+  <div class="topbar-center">
+    <span class="game-title-bar" id="game-title">—</span>
+  </div>
+  <nav class="topnav">
+    <button class="navlink" data-nav="menu" id="shelf-navlink">the shelf</button>
+  <select class="navlink" id="themePicker" aria-label="Cabinet skin">
+    <option value="theme-midnight">midnight</option>
+    <option value="theme-vapor">vaporwave</option>
+    <option value="theme-forest">forest</option>
+    <option value="theme-ice">ice</option>
+  </select>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ WELCOME ============ -->
+  <section id="screen-welcome" class="screen active">
+    <div class="hero">
+      <p class="eyebrow">an arcade built one cartridge at a time</p>
+      <h1 class="hero-title">insert coin<span class="blink">_</span></h1>
+      <p class="hero-sub">
+        Every game on this shelf runs on the same little engine —
+        one loop, one renderer, one particle system. The cartridge
+        is just data. Pick one up.
+      </p>
+      <button class="btn-primary" id="enter-btn">
+        Enter the shelf <span class="arrow">→</span>
+      </button>
+    </div>
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-bulb"></div>
+      <div class="marquee-bulb"></div>
+      <div class="marquee-bulb"></div>
+      <div class="marquee-bulb"></div>
+      <div class="marquee-bulb"></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU / SHELF ============ -->
+  <section id="screen-menu" class="screen">
+    <div class="menu-head">
+      <h2 class="menu-title">the shelf</h2>
+      <p class="menu-sub">four cartridges. one console. tap one to play.</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section id="screen-game" class="screen">
+    <div class="console">
+      <div class="console-screen">
+        <div id="game-mount"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="dist/game-embed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

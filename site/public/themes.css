@@ -1,0 +1,59 @@
+/* Arcade cabinet skins — swaps the site-chrome palette only (topbar,
+   shelf, console frame). Individual game cartridges keep their own
+   locked color scheme (see each game's style.ts) so gameplay never
+   shifts when the cabinet skin changes.
+
+   Applied as a class on <body>; :root above still holds the Midnight
+   defaults so nothing here is required for the site to render. */
+
+body.theme-midnight {
+  --bg: #14181c;
+  --panel: #1c2127;
+  --wood: #3c2a21;
+  --wood-light: #4f382b;
+  --marquee: #f4a531;
+  --marquee-dim: #7a5c26;
+  --pink: #ff6b81;
+  --text: #eef1f3;
+  --text-dim: #9aa3ab;
+  --text-faint: #5b636b;
+}
+
+body.theme-vapor {
+  --bg: #1a0f2e;
+  --panel: #241a3d;
+  --wood: #4a2a6b;
+  --wood-light: #603a86;
+  --marquee: #ff6ec7;
+  --marquee-dim: #a94f8c;
+  --pink: #7df9ff;
+  --text: #f3ecff;
+  --text-dim: #b9a6d9;
+  --text-faint: #6e5c8c;
+}
+
+body.theme-forest {
+  --bg: #121c16;
+  --panel: #1a271f;
+  --wood: #2f4a37;
+  --wood-light: #3f6249;
+  --marquee: #88d66c;
+  --marquee-dim: #4f7d43;
+  --pink: #ffb238;
+  --text: #eef6ef;
+  --text-dim: #a3bcaa;
+  --text-faint: #5c7364;
+}
+
+body.theme-ice {
+  --bg: #dfeaf5;
+  --panel: #ffffff;
+  --wood: #b9cee4;
+  --wood-light: #d3e3f2;
+  --marquee: #2f8fd6;
+  --marquee-dim: #7bb3e0;
+  --pink: #ff6ec7;
+  --text: #1c2733;
+  --text-dim: #4a5b6e;
+  --text-faint: #7f92a6;
+}

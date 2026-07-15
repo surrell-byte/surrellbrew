@@ -1,0 +1,17 @@
+{
+  "name": "surrellbrew",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "esbuild games/memory-match/main.ts --bundle --outfile=dist/game.js --format=esm --loader:.json=json --watch",
+    "build": "npm run build-game -- memory-match",
+    "build-game": "node scripts/build-game.mjs",
+    "serve": "npx serve site/public",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

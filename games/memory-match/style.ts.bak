@@ -1,0 +1,237 @@
+// Ported from the HTML mockup (header w/ stats, centered board, footer
+// toolbar) into a DOM/CSS cartridge — same pattern as What's Missing?
+// Scoped under .mm-root so it can live inside the arcade shell without
+// leaking into (or being clobbered by) the site's own styles.css.
+//
+// Sizing: everything is expressed in cqw/cqh (container query units)
+// so the layout scales off the console-screen's own locked-aspect
+// container (see games-catalog.ts's native w/h for memory-match),
+// rather than the page's vw/vh.
+
+export const MEMORY_MATCH_CSS = `
+.mm-root {
+  --bg: #0f172a;
+  --surface: rgba(255,255,255,.08);
+  --border: rgba(255,255,255,.15);
+
+  --primary: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+
+  --radius-lg: 30px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.35);
+  --transition: 250ms ease;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2.2cqh;
+
+  padding: 2.6cqw 3cqw;
+  background: var(--bg);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.mm-root * { box-sizing: border-box; }
+
+/* Header */
+.mm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6cqw;
+  flex-wrap: wrap;
+}
+
+.mm-title-group h1 {
+  margin: 0;
+  font-size: clamp(16px, 2.6cqw, 26px);
+  font-weight: 700;
+}
+
+.mm-title-group p {
+  margin: 0.3cqh 0 0;
+  font-size: clamp(11px, 1.3cqw, 14px);
+  color: rgba(255,255,255,.55);
+}
+
+.mm-stats {
+  display: flex;
+  gap: 1.2cqw;
+}
+
+.mm-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  min-width: 9.5cqw;
+  padding: 0.9cqh 1.2cqw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: clamp(12px, 1.4cqw, 16px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mm-stat .mm-stat-icon { font-size: clamp(13px, 1.6cqw, 18px); }
+
+/* Main board area */
+.mm-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mm-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6cqw;
+  width: 100%;
+  max-width: min(70cqh, 82cqw);
+  margin: auto;
+}
+
+/* Cards */
+.mm-card {
+  aspect-ratio: 1 / 1;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.mm-card.mm-matched { cursor: default; }
+
+.mm-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--transition);
+}
+
+.mm-card.mm-flipped .mm-card-inner,
+.mm-card.mm-matched .mm-card-inner {
+  transform: rotateY(180deg);
+}
+
+.mm-card.mm-matched .mm-card-inner {
+  transform: rotateY(180deg) scale(1.06);
+  opacity: 0.65;
+}
+
+.mm-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  backface-visibility: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.mm-card-front {
+  background: var(--surface);
+  font-size: clamp(16px, 2.4cqw, 26px);
+  color: rgba(255,255,255,.35);
+}
+
+.mm-card-back {
+  background: rgba(59,130,246,.12);
+  transform: rotateY(180deg);
+  font-size: clamp(26px, 4.6cqw, 48px);
+}
+
+.mm-card.mm-matched .mm-card-back {
+  background: rgba(16,185,129,.16);
+  border-color: var(--success);
+}
+
+.mm-card:not(.mm-flipped):not(.mm-matched):hover .mm-card-face.mm-card-front {
+  border-color: var(--primary);
+}
+
+/* Footer */
+.mm-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1.4cqw;
+  flex-wrap: wrap;
+}
+
+.mm-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 1cqh 1.6cqw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: clamp(12px, 1.4cqw, 15px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), opacity var(--transition);
+}
+
+.mm-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+.mm-btn:active { transform: translateY(0); }
+.mm-btn:disabled { opacity: 0.45; cursor: default; transform: none; border-color: var(--border); }
+
+/* Victory overlay */
+.mm-victory-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqh;
+  background: rgba(15,23,42,.85);
+  backdrop-filter: blur(4px);
+  border-radius: var(--radius-lg);
+  z-index: 10;
+  text-align: center;
+  padding: 4cqw;
+}
+
+.mm-victory-overlay h2 {
+  margin: 0;
+  font-size: clamp(20px, 3.2cqw, 32px);
+  color: var(--warning);
+}
+
+.mm-victory-overlay p {
+  margin: 0;
+  font-size: clamp(13px, 1.6cqw, 17px);
+  color: rgba(255,255,255,.7);
+}
+
+.mm-victory-overlay .mm-btn {
+  background: var(--primary);
+  border-color: var(--primary);
+  padding: 1.2cqh 2.4cqw;
+  font-size: clamp(14px, 1.6cqw, 17px);
+}
+
+.mm-hidden { display: none; }
+
+@container (max-width: 520px) {
+  .mm-root { gap: 1.6cqh; padding: 3.4cqw; }
+  .mm-header { flex-direction: column; align-items: flex-start; gap: 1cqh; }
+  .mm-stats { width: 100%; justify-content: space-between; }
+  .mm-stat { min-width: 0; flex: 1; justify-content: center; }
+  .mm-board { max-width: 92cqw; gap: 2.4cqw; }
+  .mm-footer { gap: 3cqw; }
+}
+`;
