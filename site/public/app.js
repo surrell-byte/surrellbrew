@@ -88,6 +88,36 @@ const catalog = [
     // stage sizing and just let it fill the console screen.
     fill: true,
   },
+  {
+    id: 'amys-grammar-game',
+    title: "Amy's Grammar Game",
+    subtitle: 'master grammar. beat the dragon.',
+    accent: '#a24bd6',
+    status: 'playable',
+    embed: 'iframe',
+    file: 'amys-grammar-game/index.html',
+    fill: true,
+  },
+  {
+    id: 'super-majzie-mo',
+    title: 'Super Majzie Mo',
+    subtitle: "the streets don't sleep",
+    accent: '#e64b24',
+    status: 'playable',
+    embed: 'iframe',
+    file: 'super-majzie-mo/index.html',
+    fill: true,
+  },
+  {
+    id: 'cannabis-man',
+    title: 'Cannabis Man',
+    subtitle: 'eat the nugs. avoid the buzzkills.',
+    accent: '#39ff88',
+    status: 'playable',
+    embed: 'iframe',
+    file: 'cannabis-man/index.html',
+    fill: true,
+  },
 ];
 
 const screens = {

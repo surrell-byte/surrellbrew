@@ -15,8 +15,7 @@ export interface CatalogEntry {
   mount?: (parent: HTMLElement) => Promise<{ stop: () => void }>;
   // Set for games that are a self-contained HTML page rather than a
   // startGame()-exporting JS module — mounted via <iframe src="games/<file>">
-  // instead of a dynamic import. `file` is the html filename under
-  // site/public/games/.
+  // instead of a dynamic import. `file` is the path under site/public/games/.
   embed?: 'iframe';
   file?: string;
   // If true, skip the aspect-ratio-locked stage sizing entirely and let
@@ -97,6 +96,36 @@ export const catalog: CatalogEntry[] = [
     status: 'playable',
     embed: 'iframe',
     file: 'compound-word-quest.html',
+    fill: true,
+  },
+  {
+    id: 'amys-grammar-game',
+    title: "Amy's Grammar Game",
+    subtitle: 'master grammar. beat the dragon.',
+    accent: '#a24bd6',
+    status: 'playable',
+    embed: 'iframe',
+    file: 'amys-grammar-game/index.html',
+    fill: true,
+  },
+  {
+    id: 'super-majzie-mo',
+    title: 'Super Majzie Mo',
+    subtitle: "the streets don't sleep",
+    accent: '#e64b24',
+    status: 'playable',
+    embed: 'iframe',
+    file: 'super-majzie-mo/index.html',
+    fill: true,
+  },
+  {
+    id: 'cannabis-man',
+    title: 'Cannabis Man',
+    subtitle: 'eat the nugs. avoid the buzzkills.',
+    accent: '#39ff88',
+    status: 'playable',
+    embed: 'iframe',
+    file: 'cannabis-man/index.html',
     fill: true,
   },
 ];

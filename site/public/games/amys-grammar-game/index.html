@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amy’s Grammar Game</title>
+<style>
+:root{--bg:#fff4fa;--card:#fff;--ink:#3b2250;--mute:#7b6890;--pri:#a24bd6;--pri2:#ff6fae;--ok:#1fa971;--okbg:#dff7ec;--bad:#e5484d;--badbg:#fde4e5;--line:#ecd9f7;--boss:#e5484d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0rem);padding-bottom:env(safe-area-inset-bottom,0rem)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1226;--card:#2a1c3a;--ink:#f6ecff;--mute:#b9a3d0;--pri:#c47bf0;--pri2:#ff7fb7;--ok:#4fd8a0;--okbg:#143b2e;--bad:#ff7075;--badbg:#45202a;--line:#43305a;--boss:#ff7075}}
+:root[data-theme="dark"]{--bg:#1b1226;--card:#2a1c3a;--ink:#f6ecff;--mute:#b9a3d0;--pri:#c47bf0;--pri2:#ff7fb7;--ok:#4fd8a0;--okbg:#143b2e;--bad:#ff7075;--badbg:#45202a;--line:#43305a;--boss:#ff7075}
+html{scroll-padding-top:env(safe-area-inset-top,0rem)}
+html{font-size:clamp(16px,min(calc(11px + 1vw),calc(6px + 2.3vh)),30px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:1rem}
+.app{width:100%;max-width:38rem;margin:auto 0}
+.card{background:var(--card);border:0.125rem solid var(--line);border-radius:1.375rem;padding:1.5rem;box-shadow:0 0.5rem 0 var(--line)}
+h1{margin:0 0 0.375rem;font-size:2rem;line-height:1.1;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 0.25rem}
+p{margin:0.5rem 0;color:var(--mute);line-height:1.45}
+.btn{display:block;width:100%;border:0;border-radius:0.875rem;padding:0.875rem;font-size:1.05rem;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(90deg,var(--pri),var(--pri2));cursor:pointer;margin-top:0.75rem;box-shadow:0 0.25rem 0 rgba(0,0,0,.18)}
+.btn.alt{background:var(--line);color:var(--ink);box-shadow:none}
+.btn:active{transform:translateY(0.125rem)}
+.hide{display:none!important}
+.c{text-align:center}
+.logo{font-size:4rem;display:inline-block;animation:fl 2s ease-in-out infinite}
+.fl{position:fixed;font-size:2rem;opacity:.35;animation:fl 3s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-0.75rem) rotate(6deg)}}
+.pulse{animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.04)}}
+input[type=text]{width:100%;padding:0.8125rem;border-radius:0.75rem;border:0.125rem solid var(--line);background:var(--bg);color:var(--ink);font-size:1.1rem;font-family:inherit;margin:0.375rem 0}
+input:focus{outline:none;border-color:var(--pri)}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:0.5rem;margin:0.5rem 0}
+.av{font-size:1.8rem;padding:0.5rem 0;border-radius:0.75rem;border:0.125rem solid var(--line);background:var(--card);cursor:pointer}
+.av.sel{border-color:var(--pri);background:var(--line);transform:scale(1.08)}
+.who{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.who .e{font-size:2.4rem}
+.lv{display:flex;align-items:center;gap:0.75rem;width:100%;text-align:left;border:0.125rem solid var(--line);background:var(--card);color:var(--ink);border-radius:1rem;padding:0.75rem 0.875rem;margin-top:0.625rem;cursor:pointer;font-family:inherit}
+.lv:disabled{opacity:.5;cursor:not-allowed}
+.lv .ic{font-size:1.9rem}
+.lv b{display:block;font-size:1.05rem}
+.lv small{color:var(--mute)}
+.lv .st{margin-left:auto;color:#f5b301;letter-spacing:0.125rem;white-space:nowrap}
+.lv.boss{border-color:var(--boss)}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.95rem;margin-bottom:0.625rem;color:var(--mute)}
+.bar{height:0.625rem;background:var(--line);border-radius:6.1875rem;overflow:hidden;margin-bottom:0.875rem}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .3s}
+.bossbox{text-align:center;margin-bottom:0.625rem}
+.bossbox .bo{font-size:3.4rem;display:inline-block}
+.bossbox .bo.hit{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-0.625rem) rotate(-8deg)}75%{transform:translateX(0.625rem) rotate(8deg)}}
+.hp i{background:linear-gradient(90deg,var(--boss),#ff9a5c)}
+.tbar{height:0.5rem;background:var(--line);border-radius:6.1875rem;overflow:hidden;margin-bottom:0.75rem}
+.tbar i{display:block;height:100%;width:100%;background:var(--boss)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:0.1875rem 0.625rem;border-radius:6.1875rem;background:var(--line);color:var(--pri);margin-bottom:0.5rem}
+.q{font-size:1.5rem;font-weight:700;line-height:1.35;margin:0.25rem 0 1rem}
+.blank{display:inline-block;min-width:5.625rem;border-bottom:0.1875rem dashed var(--pri);text-align:center;color:var(--pri)}
+.opts{display:grid;gap:0.625rem}
+.opt{border:0.125rem solid var(--line);background:var(--card);color:var(--ink);border-radius:0.875rem;padding:0.8125rem 0.875rem;font-size:1.15rem;font-family:inherit;font-weight:700;text-align:left;cursor:pointer;display:flex;gap:0.625rem;align-items:center}
+.opt b{width:1.625rem;height:1.625rem;border-radius:0.5rem;background:var(--line);display:grid;place-items:center;font-size:.85rem;color:var(--pri)}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:0.875rem;padding:0.75rem 0.875rem;border-radius:0.875rem;line-height:1.4}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink);display:block;margin-top:0.25rem;font-weight:400}
+.big{font-size:3.4rem}
+.score{font-size:1.8rem;font-weight:800;color:var(--pri)}
+.stars{font-size:2rem;letter-spacing:0.25rem;color:#f5b301}
+
+.qrow{display:flex;align-items:center;gap:1rem;margin:.25rem 0 1rem}
+.qrow .q{margin:0}
+.pic{flex:none;width:5.5rem;height:5.5rem;border-radius:1.3rem;background:var(--line);display:grid;place-items:center;font-size:3.4rem;animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (max-width:480px){.pic{width:4.2rem;height:4.2rem;font-size:2.5rem}.q{font-size:1.3rem}.qrow{gap:.75rem}}
+</style>
+</head>
+<body>
+<span class="fl" style="top:8%;left:6%">📘</span><span class="fl" style="top:14%;right:8%;animation-delay:.6s">✏️</span><span class="fl" style="bottom:12%;left:10%;animation-delay:1.2s">⭐</span><span class="fl" style="bottom:8%;right:7%;animation-delay:1.8s">🍎</span>
+<div class="app">
+
+  <div class="card c" id="splash">
+    <div class="logo">📚</div>
+    <h1>Amy’s Grammar Game</h1>
+    <p>Choose the correct verb form. Beat all the levels, then face the Grammar Dragon!</p>
+    <button class="btn pulse" id="tap">▶ Tap to Start</button>
+  </div>
+
+  <div class="card hide" id="info">
+    <h2>Who’s playing?</h2>
+    <p>Enter your name and pick your player.</p>
+    <input type="text" id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
+    <input type="text" id="cl" maxlength="20" placeholder="Class (optional)" autocomplete="off">
+    <div class="avs" id="avs"></div>
+    <button class="btn" id="save">Let’s Go!</button>
+  </div>
+
+  <div class="card hide" id="menu">
+    <div class="who"><span class="e" id="mav"></span><div><h2 id="mnm"></h2><p style="margin:0" id="mtot"></p></div></div>
+    <div id="lvs"></div>
+    <button class="btn alt" id="chg">Change Player</button>
+  </div>
+
+  <div class="card hide" id="play">
+    <div class="hud"><span id="ttl"></span><span id="sc"></span><span id="hrt"></span></div>
+    <div class="bossbox hide" id="bb"><span class="bo" id="bo">🐉</span><div class="bar hp"><i id="hp" style="width:100%"></i></div></div>
+    <div class="bar" id="pbw"><i id="bar"></i></div>
+    <div class="tbar hide" id="tw"><i id="tb"></i></div>
+    <span class="tag" id="tag"></span>
+    <div class="qrow"><div class="pic" id="pic"></div><div class="q" id="q"></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb hide" id="fb"></div>
+    <button class="btn hide" id="next">Next</button>
+  </div>
+
+  <div class="card hide c" id="end">
+    <div class="big" id="em"></div>
+    <h1 id="et"></h1>
+    <div class="stars" id="es"></div>
+    <div class="score" id="esc"></div>
+    <p id="emsg"></p>
+    <button class="btn" id="b1"></button>
+    <button class="btn alt" id="b2">Main Menu</button>
+  </div>
+</div>
+
+<script>
+/* question format: [sentence, correct, wrong..., tip] */
+var LV=[
+{id:1,name:"Be Basics",icon:"🌱",desc:"am, is, are",tag:"to be (present)",n:8,q:[
+["👩‍🏫|She ___ a teacher.","is","are","am","With he/she/it, use “is”."],
+["😊|I ___ happy today.","am","is","are","With “I”, always use “am”."],
+["🤝|You ___ my best friend.","are","is","am","With “you”, use “are”."],
+["🏫|We ___ in the same class.","are","is","am","“We” is plural, so use “are”."],
+["🐶|The dog ___ hungry.","is","are","am","One dog is singular: “is”."],
+["🏠|My parents ___ at home now.","are","is","be","Parents is plural: “are”."],
+["☀️|It ___ a sunny day.","is","are","am","With “it”, use “is”."],
+["👬|Tom and Sam ___ brothers.","are","is","am","Two people = “are”."],
+["🧒|The children ___ playing outside.","are","is","be","Children is plural: “are”."],
+["🙋|___ you ready?","Are","Is","Am","Questions with “you” start with “Are”."]]},
+{id:2,name:"Was & Were",icon:"⏪",desc:"past of to be",tag:"to be (past)",n:8,q:[
+["🎒|I ___ at school yesterday.","was","were","am","Past of “am” is “was”."],
+["🌳|They ___ at the park last Sunday.","were","was","are","Past of “are” is “were”."],
+["❄️|It ___ very cold last winter.","was","were","is","Past of “is” is “was”."],
+["😴|We ___ tired after the game.","were","was","are","“We” + past = “were”."],
+["🇬🇧|She ___ in London last year.","was","were","is","She/he/it + past = “was”."],
+["⏰|You ___ late this morning.","were","was","are","“You” + past = “were”."],
+["🎉|The kids ___ happy at the party.","were","was","is","Plural + past = “were”."],
+["📖|If I ___ you, I would study more.","were","was","am","In “if I were…” we use “were”."],
+["👨‍🏫|He ___ my teacher two years ago.","was","were","is","He + past = “was”."],
+["🌙|___ they at home last night?","Were","Was","Are","They + past question = “Were”."]]},
+{id:3,name:"Irregular Now",icon:"⚡",desc:"go, have, do, eat…",tag:"irregular (present)",n:8,q:[
+["🚌|He ___ to school every day.","goes","go","going","He/she/it + -es: “goes”."],
+["🚲|She ___ a new bike.","has","have","haves","He/she/it uses “has”."],
+["📝|She ___ her homework after dinner.","does","do","dids","He/she/it + do = “does”."],
+["🧑‍🤝‍🧑|They ___ lots of friends.","have","has","haves","They uses “have”."],
+["🍚|We ___ rice for lunch.","eat","eats","ate","We + base form: “eat”."],
+["📚|She ___ a book every week.","reads","read","readed","He/she/it adds -s: “reads”."],
+["🐦|Birds ___ in the sky.","fly","flies","flew","Plural subject: base form “fly”."],
+["🚿|I ___ a shower every morning.","take","takes","took","“I” + base form: “take”."],
+["🥛|My brother ___ a lot of milk.","drinks","drink","drunk","He/she/it adds -s: “drinks”."],
+["🐱|Amy ___ a cat and two dogs.","has","have","having","Amy = she, so “has”."]]},
+{id:4,name:"Irregular Past",icon:"🕰️",desc:"went, ate, saw, done…",tag:"irregular (past)",n:8,q:[
+["🍕|We ___ pizza last night.","ate","eat","eaten","Past of “eat” is “ate”."],
+["🏖️|I ___ to the beach last summer.","went","gone","goed","Past of “go” is “went”."],
+["✉️|She ___ a letter last week.","wrote","written","writed","Past of “write” is “wrote”."],
+["🎬|I ___ a great film last night.","saw","seen","seed","Past of “see” is “saw”."],
+["🕊️|The bird ___ away.","flew","flown","flied","Past of “fly” is “flew”."],
+["🚍|She ___ the bus this morning.","took","taken","taked","Past of “take” is “took”."],
+["🔑|I ___ my keys yesterday.","lost","lose","losed","Past of “lose” is “lost”."],
+["💡|He ___ the answer yesterday.","knew","known","knowed","Past of “know” is “knew”."],
+["✅|Amy has ___ her homework.","done","did","do","After “has/have” use “done”."],
+["🍿|They have ___ the movie twice.","seen","saw","see","After “have” use “seen”."],
+["🎂|She ___ a cake for my birthday.","made","maked","make","Past of “make” is “made”."],
+["🍪|He has ___ all the cookies!","eaten","ate","eat","After “has” use “eaten”."]]}
+];
+var BOSS={id:5,name:"Grammar Dragon",icon:"🐉",desc:"3 lives · 12 s per question",tag:"BOSS",n:12};
+var AVS=["🦊","🐼","🐸","🦄","🐯","🐙"];
+var $=function(i){return document.getElementById(i)};
+var user={name:"",cls:"",av:AVS[0]},prog={},cur=null,locked=false,timer=null,pick_av=AVS[0];
+try{var s=JSON.parse(localStorage.getItem("amygg")||"null");if(s){user=s.user||user;prog=s.prog||{}}}catch(e){}
+function persist(){try{localStorage.setItem("amygg",JSON.stringify({user:user,prog:prog}))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["splash","info","menu","play","end"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function stars(n){return"★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+function got(id){return(prog[id]||0)}
+
+/* info page */
+AVS.forEach(function(a){var b=document.createElement("button");b.className="av"+(a===pick_av?" sel":"");b.textContent=a;b.onclick=function(){pick_av=a;Array.prototype.forEach.call($("avs").children,function(x){x.classList.toggle("sel",x===b)})};$("avs").appendChild(b)});
+$("tap").onclick=function(){if(user.name)toMenu();else show("info")};
+$("save").onclick=function(){var n=$("nm").value.trim();if(!n){$("nm").focus();$("nm").style.borderColor="var(--bad)";return}
+  user={name:n,cls:$("cl").value.trim(),av:pick_av};persist();toMenu()};
+$("chg").onclick=function(){$("nm").value=user.name;$("cl").value=user.cls;show("info")};
+
+/* menu */
+function unlocked(id){if(id===1)return true;if(id===5)return[1,2,3,4].every(function(i){return got(i)>0});return got(id-1)>0}
+function toMenu(){
+  stopTimer();show("menu");
+  $("mav").textContent=user.av;$("mnm").textContent=user.name;
+  var tot=0;[1,2,3,4,5].forEach(function(i){tot+=got(i)});
+  $("mtot").textContent=(user.cls?user.cls+" · ":"")+"⭐ "+tot+"/15 stars";
+  var box=$("lvs");box.innerHTML="";
+  LV.concat([BOSS]).forEach(function(L){
+    var ok=unlocked(L.id),b=document.createElement("button");
+    b.className="lv"+(L.id===5?" boss":"");b.disabled=!ok;
+    b.innerHTML='<span class="ic">'+(ok?L.icon:"🔒")+'</span><span><b>'+(L.id===5?"BOSS: ":"Level "+L.id+": ")+L.name+'</b><small>'+(ok?L.desc:(L.id===5?"Pass levels 1–4 to unlock":"Pass level "+(L.id-1)+" to unlock"))+'</small></span><span class="st">'+stars(got(L.id))+'</span>';
+    b.onclick=function(){start(L)};box.appendChild(b)});
+}
+
+/* game */
+function start(L){
+  var boss=L.id===5,pool=[];
+  if(boss)LV.forEach(function(l){l.q.forEach(function(q){pool.push({q:q,tag:l.tag})})});
+  else L.q.forEach(function(q){pool.push({q:q,tag:L.tag})});
+  cur={L:L,boss:boss,qs:shuffle(pool).slice(0,L.n),i:0,right:0,score:0,streak:0,lives:3,hp:L.n};
+  $("ttl").textContent=boss?"🐉 BOSS":"Level "+L.id;
+  $("bb").classList.toggle("hide",!boss);$("tw").classList.toggle("hide",!boss);$("pbw").classList.toggle("hide",boss);
+  $("bo").textContent="🐉";show("play");ask();
+}
+function hud(){
+  $("sc").textContent="⭐ "+cur.score;
+  $("hrt").textContent=cur.boss?"❤️".repeat(cur.lives)+"🖤".repeat(3-cur.lives):(cur.i+1)+"/"+cur.L.n;
+  $("hp").style.width=(cur.hp/cur.L.n*100)+"%";
+  $("bar").style.width=(cur.i/cur.L.n*100)+"%";
+}
+function ask(){
+  locked=false;var it=cur.qs[cur.i],q=it.q;
+  $("tag").textContent=it.tag;
+  var sp=q[0].split("|");$("pic").textContent=sp[0];$("pic").style.animation="none";void $("pic").offsetWidth;$("pic").style.animation="";
+  $("q").innerHTML=sp[1].replace("___",'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+  var box=$("opts");box.innerHTML="";
+  shuffle(q.slice(1,-1)).forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.dataset.v=o;
+    b.innerHTML="<b>"+(i+1)+"</b>"+o;b.onclick=function(){answer(b.dataset.v)};box.appendChild(b)});
+  $("fb").classList.add("hide");$("next").classList.add("hide");hud();
+  if(cur.boss)runTimer();
+}
+function runTimer(){
+  stopTimer();var t0=Date.now(),T=12000;$("tb").style.width="100%";
+  timer=setInterval(function(){var l=1-(Date.now()-t0)/T;$("tb").style.width=Math.max(l,0)*100+"%";if(l<=0){stopTimer();answer(null)}},100);
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function answer(v){
+  if(locked)return;locked=true;stopTimer();
+  var q=cur.qs[cur.i].q,ok=v===q[1];
+  Array.prototype.forEach.call($("opts").children,function(x){x.disabled=true;if(x.dataset.v===q[1])x.classList.add("ok");else if(x.dataset.v===v)x.classList.add("bad")});
+  var msg;
+  if(ok){cur.right++;cur.streak++;cur.score+=10+Math.min(cur.streak-1,5)*2;msg="✅ Correct!";
+    if(cur.boss){cur.hp--;var bo=$("bo");bo.classList.remove("hit");void bo.offsetWidth;bo.classList.add("hit")}}
+  else{cur.streak=0;msg=(v===null?"⏰ Time’s up! ":"❌ Not quite. ")+"The answer is “"+q[1]+"”.";if(cur.boss){cur.lives--;msg+=" You lost a life! 💔"}}
+  hud();
+  var f=$("fb");f.className="fb "+(ok?"ok":"bad");f.innerHTML=msg+"<span>"+q[q.length-1]+"</span>";
+  var last=cur.i===cur.L.n-1||(cur.boss&&cur.lives<=0);
+  $("next").textContent=last?"Continue":"Next";$("next").classList.remove("hide");
+}
+$("next").onclick=function(){
+  if(cur.boss&&cur.lives<=0||cur.i===cur.L.n-1){finish();return}
+  cur.i++;ask();
+};
+document.addEventListener("keydown",function(e){
+  if($("play").classList.contains("hide"))return;
+  if(!locked&&e.key>="1"&&e.key<="4"){var b=$("opts").children[+e.key-1];if(b)answer(b.dataset.v)}
+  else if(locked&&(e.key==="Enter"||e.key===" ")){e.preventDefault();$("next").click()}
+});
+
+/* results */
+function finish(){
+  var L=cur.L,r=cur.right/L.n,s=r>=.9?3:r>=.7?2:r>=.5?1:0,won,E=$("end");
+  if(cur.boss){won=cur.lives>0;s=won?(cur.lives===3?3:cur.lives===2?2:1):0}else won=s>0;
+  if(won&&s>got(L.id)){prog[L.id]=s;persist()}
+  show("end");
+  $("es").textContent=won?stars(s):"";
+  $("esc").textContent=cur.right+"/"+L.n+" correct · "+cur.score+" pts";
+  var b1=$("b1"),nextL=!cur.boss&&L.id<4?LV[L.id]:(!cur.boss&&L.id===4?BOSS:null);
+  if(cur.boss){
+    $("em").textContent=won?"🏆":"💀";$("et").textContent=won?"You beat the Dragon!":"Game Over";
+    $("emsg").textContent=won?"Amazing, "+user.name+"! You’re a true Grammar Champion.":"The Dragon got you this time. Review the tips and try again!";
+    b1.textContent=won?"Play Boss Again":"Retry Boss";b1.onclick=function(){start(BOSS)};
+  }else if(won){
+    $("em").textContent=s===3?"🏆":s===2?"🥈":"🥉";$("et").textContent="Level Complete!";
+    $("emsg").textContent=nextL===BOSS&&unlocked(5)?"The Grammar Dragon is waiting for you…":"Nice work, "+user.name+"!";
+    if(nextL&&unlocked(nextL.id)){b1.textContent=nextL===BOSS?"Fight the Boss! 🐉":"Next Level";b1.onclick=function(){start(nextL)}}
+    else{b1.textContent="Play Again";b1.onclick=function(){start(L)}}
+  }else{
+    $("em").textContent="💪";$("et").textContent="Keep practising!";
+    $("emsg").textContent="You need at least 50% to pass. Try again!";
+    b1.textContent="Retry Level";b1.onclick=function(){start(L)};
+  }
+  $("b2").onclick=toMenu;
+}
+</script>
+</body>
+</html>

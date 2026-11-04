@@ -22,74 +22,95 @@ var MEMORY_MATCH_CSS = `
   box-sizing: border-box;
   overflow: hidden;
 
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 2.2cqh;
-
-  padding: 2.6cqw 3cqw;
   background: var(--bg);
   color: #fff;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 .mm-root * { box-sizing: border-box; }
 
-/* Header */
-.mm-header {
+/* Sidebar + stage */
+.mm-layout {
+  display: grid;
+  grid-template-columns: 30cqw 1fr;
+  gap: 2.4cqw;
+  width: 100%;
+  height: 100%;
+  padding: 2.6cqw 3cqw;
+}
+
+.mm-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.4cqh 1.8cqw;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.6cqw;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1.8cqh;
+  min-width: 0;
 }
 
 .mm-title-group h1 {
   margin: 0;
-  font-size: clamp(16px, 2.6cqw, 26px);
+  font-size: clamp(15px, 2.4cqw, 24px);
   font-weight: 700;
 }
 
 .mm-title-group p {
-  margin: 0.3cqh 0 0;
-  font-size: clamp(11px, 1.3cqw, 14px);
+  margin: 0.4cqh 0 0;
+  font-size: clamp(10px, 1.2cqw, 13px);
   color: rgba(255,255,255,.55);
 }
 
-.mm-stats {
+.mm-stat {
+  padding: 1.2cqh 1.2cqw;
+  background: var(--card, rgba(0,0,0,.2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
-  gap: 1.2cqw;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6cqw;
 }
 
-.mm-stat {
+.mm-stat-label {
   display: flex;
   align-items: center;
   gap: 0.5cqw;
-  min-width: 9.5cqw;
-  padding: 0.9cqh 1.2cqw;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: clamp(12px, 1.4cqw, 16px);
-  font-weight: 600;
+  font-size: clamp(11px, 1.2cqw, 14px);
+  color: rgba(255,255,255,.65);
   white-space: nowrap;
 }
 
-.mm-stat .mm-stat-icon { font-size: clamp(13px, 1.6cqw, 18px); }
+.mm-stat .mm-stat-icon { font-size: clamp(13px, 1.4cqw, 16px); }
 
-/* Main board area */
-.mm-main {
+.mm-stat strong {
+  font-size: clamp(13px, 1.5cqw, 17px);
+  font-weight: 700;
+}
+
+.mm-sidebar-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqh;
+}
+
+/* Stage */
+.mm-stage {
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  min-width: 0;
 }
 
 .mm-board {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.6cqw;
+  gap: 1.8cqw;
   width: 100%;
-  max-width: min(70cqh, 82cqw);
-  margin: auto;
+  height: 100%;
+  align-content: center;
 }
 
 /* Cards */
@@ -128,19 +149,19 @@ var MEMORY_MATCH_CSS = `
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   backface-visibility: hidden;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 .mm-card-front {
   background: var(--surface);
-  font-size: clamp(16px, 2.4cqw, 26px);
+  font-size: clamp(16px, 2.6cqw, 30px);
   color: rgba(255,255,255,.35);
 }
 
 .mm-card-back {
   background: rgba(59,130,246,.12);
   transform: rotateY(180deg);
-  font-size: clamp(26px, 4.6cqw, 48px);
+  font-size: clamp(28px, 5cqw, 52px);
 }
 
 .mm-card.mm-matched .mm-card-back {
@@ -150,34 +171,36 @@ var MEMORY_MATCH_CSS = `
 
 .mm-card:not(.mm-flipped):not(.mm-matched):hover .mm-card-face.mm-card-front {
   border-color: var(--primary);
+  transform: translateY(-3%);
 }
 
-/* Footer */
-.mm-footer {
-  display: flex;
-  justify-content: center;
-  gap: 1.4cqw;
-  flex-wrap: wrap;
-}
-
+/* Buttons */
 .mm-btn {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5cqw;
-  padding: 1cqh 1.6cqw;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  height: 6cqh;
+  min-height: 36px;
+  padding: 0 1.2cqw;
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: var(--radius-sm);
   color: #fff;
-  font-size: clamp(12px, 1.4cqw, 15px);
-  font-weight: 600;
+  font-size: clamp(12px, 1.3cqw, 15px);
+  font-weight: 700;
   cursor: pointer;
-  transition: transform var(--transition), border-color var(--transition), opacity var(--transition);
+  transition: transform var(--transition), opacity var(--transition);
 }
 
-.mm-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+.mm-btn:hover { transform: translateY(-2px); }
 .mm-btn:active { transform: translateY(0); }
-.mm-btn:disabled { opacity: 0.45; cursor: default; transform: none; border-color: var(--border); }
+.mm-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+#mm-hintButton {
+  background: var(--surface);
+  border-color: var(--border);
+}
 
 /* Victory overlay */
 .mm-victory-overlay {
@@ -212,18 +235,31 @@ var MEMORY_MATCH_CSS = `
   background: var(--primary);
   border-color: var(--primary);
   padding: 1.2cqh 2.4cqw;
+  height: auto;
   font-size: clamp(14px, 1.6cqw, 17px);
 }
 
 .mm-hidden { display: none; }
 
-@container (max-width: 520px) {
-  .mm-root { gap: 1.6cqh; padding: 3.4cqw; }
-  .mm-header { flex-direction: column; align-items: flex-start; gap: 1cqh; }
-  .mm-stats { width: 100%; justify-content: space-between; }
-  .mm-stat { min-width: 0; flex: 1; justify-content: center; }
-  .mm-board { max-width: 92cqw; gap: 2.4cqw; }
-  .mm-footer { gap: 3cqw; }
+/* Below this container width the sidebar drops above the board instead
+   of squeezing beside it. */
+@container (max-width: 640px) {
+  .mm-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1.6cqh;
+    padding: 3.4cqw;
+  }
+  .mm-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1.6cqh 3cqw;
+  }
+  .mm-title-group { flex: 1 1 100%; }
+  .mm-stat { flex: 1; min-width: 0; }
+  .mm-sidebar-actions { flex-direction: row; margin-top: 0; }
+  .mm-board { gap: 2.6cqw; }
 }
 `;
 
@@ -232,36 +268,36 @@ function buildMemoryMatchDOM(parent) {
   const root = document.createElement("div");
   root.className = "mm-root";
   root.innerHTML = `
-    <header class="mm-header">
-      <div class="mm-title-group">
-        <h1>\u{1F9E0} Memory Match</h1>
-        <p>Find all the pairs!</p>
-      </div>
+    <div class="mm-layout">
+      <aside class="mm-sidebar">
+        <div class="mm-title-group">
+          <h1>\u{1F9E0} Memory Match</h1>
+          <p>Find every matching pair.</p>
+        </div>
 
-      <div class="mm-stats">
         <div class="mm-stat mm-stat-score">
-          <span class="mm-stat-icon">\u2B50</span>
-          <span id="mm-score">0</span>
+          <span class="mm-stat-label"><span class="mm-stat-icon">\u2B50</span> Score</span>
+          <strong id="mm-score">0</strong>
         </div>
         <div class="mm-stat mm-stat-progress">
-          <span class="mm-stat-icon">\u{1F3AF}</span>
-          <span id="mm-progress">0/6</span>
+          <span class="mm-stat-label"><span class="mm-stat-icon">\u{1F3AF}</span> Matches</span>
+          <strong id="mm-progress">0/6</strong>
         </div>
         <div class="mm-stat mm-stat-timer">
-          <span class="mm-stat-icon">\u23F1</span>
-          <span id="mm-timer">00:00</span>
+          <span class="mm-stat-label"><span class="mm-stat-icon">\u23F1</span> Time</span>
+          <strong id="mm-timer">00:00</strong>
         </div>
-      </div>
-    </header>
 
-    <main class="mm-main">
-      <div id="mm-board" class="mm-board"></div>
-    </main>
+        <div class="mm-sidebar-actions">
+          <button class="mm-btn" id="mm-restartButton">\u{1F504} Restart</button>
+          <button class="mm-btn" id="mm-hintButton">\u{1F4A1} Hint</button>
+        </div>
+      </aside>
 
-    <footer class="mm-footer">
-      <button class="mm-btn" id="mm-restartButton">\u{1F504} Restart</button>
-      <button class="mm-btn" id="mm-hintButton">\u{1F4A1} Hint</button>
-    </footer>
+      <main class="mm-stage">
+        <div id="mm-board" class="mm-board"></div>
+      </main>
+    </div>
 
     <div id="mm-victoryOverlay" class="mm-victory-overlay mm-hidden">
       <h2>\u{1F3C6} You matched them all!</h2>
